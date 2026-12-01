@@ -1,8 +1,10 @@
+// FIXME: compilation error
 // g++ -o vm -DFLAG_DEBUG disasm.cpp asm.cpp vm.cpp  - красивый дамп всего
 // g++ -o vm stacks.cpp disasm.cpp asm.cpp vm.cpp              - нет дебага
 #pragma once
 #include "stack.h"
 
+// FIXME: enum mangling
 enum funcs {
     HLT   = 0,   // выключение
     PUSH  = 1,   // добавление в стек
@@ -30,6 +32,7 @@ enum funcs {
     SQRT  = 23
 };
 
+// FIXME: enum mangling
 enum registrs {
     AX = 1,
     BX = 2,
@@ -44,12 +47,13 @@ struct registr_t {
     stackElem_t dx;
 };
 
+// FIXME: use UPPERCASE for consts
 const int count_elem_stk = 10;
 const int count_labels = 5;
 const int max_labels = 10;
 const int max_ram = 100;
 
-
+// TODO: naming: maybe SPU - soft processor unit, not central
 struct CPU {
     stacks_t stk;
     
@@ -62,7 +66,7 @@ struct CPU {
     int count_elems;
 };
 
-               
+// TODO: declare define in cpp
 #define REDIRECT_ADR(num) do { *(cpu->byte_cod) = (num); (cpu->byte_cod)++; (*count)++; } while(0)
 #define RED               "\033[31m"
 #define DEFAULT           "\033[0m"
@@ -82,6 +86,7 @@ int    countEnters(char* buffer, size_t count_chars);
 size_t readFile(char* filename, char** buffer);
 int    cpDump(CPU* cpu, int num);
 int    metkToAdr(CPU* cpu);
+// TODO: 'do*' functions may be made static
 void   doPUSH  (CPU* cpu, int* i);
 void   doADD   (CPU* cpu);
 void   doSUB   (CPU* cpu);

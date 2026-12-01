@@ -15,6 +15,7 @@ wrongs stackPush(stacks_t* stk, stackElem_t elem) {
     return wrong;
 }
 
+// TODO: naming: maybe stackRealloc or stackResize
 wrongs stackExpansion(stacks_t* stk) {
     ASSERT_OK(stk);
     stackElem_t* temp = (stackElem_t*)realloc(stk->data, (stk->capacity * 2 + 2) * sizeof(stackElem_t));
@@ -30,8 +31,6 @@ wrongs stackExpansion(stacks_t* stk) {
     ASSERT_OK(stk);
     return stackFillPoizon(stk, stk->size, stk->capacity);
 }
-
-
 
 void stackDecrease(stacks_t* stk) {
     ASSERT_OK(stk);
@@ -64,6 +63,10 @@ stackElem_t stackPop(stacks_t* stk) {
     stk->info[stk->size] = POIZON;
 
     stackUpdateHash(stk);
+    // FIXME: it isn't needed to reallocate down, because
+    // if we try to push, we may need to reallocate it up, again
+    // The right solution is to provide user function like stackResize,
+    // that can be called by user manually
     if (stk->size > 0 && stk->capacity > stk->size * 3)
         stackDecrease(stk);
 

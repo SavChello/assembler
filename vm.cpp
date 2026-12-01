@@ -9,6 +9,7 @@ int main(int argc, char* argv[]) {
     initCPU(&cpu, argv[1]);
     byteCode(&cpu);
 
+    // FIXME: what ??? What is this stub needed for?
     if (strcmp(argv[1], "vdm.asm") == 0) printCircle(&cpu);
 
     destructCPU(&cpu);
@@ -44,6 +45,7 @@ int initCPU(CPU* cpu, char* text_buffer) {
     return 0;
 }
 
+// TODO: hmmm, maybe just use assert() instead of assert_cpu
 void assert_cpu(CPU* cpu) {
     assert(cpu); 
     //assert(stackVerify(&cpu->stk) == ALL_OK);
@@ -52,6 +54,8 @@ void assert_cpu(CPU* cpu) {
 
 void destructCPU(CPU* cpu) {
     assert_cpu(cpu);
+    // FIXME: assert_cpu and then if(cpu == NULL) { ... }
+    // I think assert can be removed
     if (cpu == NULL) return;
 
     stackDestruct(&(cpu->stk));
@@ -63,6 +67,7 @@ void destructCPU(CPU* cpu) {
 }
 
 void printCircle(CPU* cpu) { 
+	// TODO: assert
     for (int i = 0; i < cpu->regs.dx; i++) { 
         for (int j = 0; j < cpu->regs.dx; j++) { 
             if (cpu->RAM[i * (int)cpu->regs.dx + j] == 1) printf("#"); 
@@ -74,6 +79,7 @@ void printCircle(CPU* cpu) {
 
 
 int cutIndexAsm(CPU* cpu, char* buffer, size_t count_chars) {
+	// FIXME: assert(buffer)
     assert_cpu(cpu);
     char* start_line = buffer;
     int count = 0;
@@ -97,6 +103,7 @@ int cutIndexAsm(CPU* cpu, char* buffer, size_t count_chars) {
 
 
 int countEnters(char* buffer, size_t count_chars) {
+	// FIXME: assert
     int count_strs = 0;
 
     for (size_t i = 0; i < count_chars; i++) {
@@ -108,9 +115,12 @@ int countEnters(char* buffer, size_t count_chars) {
 
 
 size_t readFile(char* filename, char** buffer) {
+	// FIXME: assert
     FILE* file = fopen(filename, "rb");
     if (file == NULL)
-        return 0;
+        return 0; // FIXME: returning 0 means that there is no error
+		  // return 1 or something != 0 to indicate that error
+		  // occures
 
     struct stat file_info;
     fstat(fileno(file), &file_info);
