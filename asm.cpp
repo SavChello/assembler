@@ -1,6 +1,7 @@
 #define F_DEBUG
 #include "pc.h"
 
+// TODO: naming: maybe labelToAddr ??
 int metkToAdr(CPU* cpu) {
     assert_cpu(cpu);
     int i = -1;
